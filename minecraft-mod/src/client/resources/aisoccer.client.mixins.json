@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "com.aisoccer.mod.client.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"client": [
+		"AiSoccerClientMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

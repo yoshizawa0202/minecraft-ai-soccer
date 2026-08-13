@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "aisoccer",
+	"version": "${version}",
+	"name": "AI Soccer Mod",
+	"description": "Minecraft AI Soccer Simulationプロジェクト用Mod（PoC段階）。",
+	"authors": [
+		"Minecraft AI Soccer Simulation"
+	],
+	"contact": {},
+	"license": "CC0-1.0",
+	"icon": "assets/aisoccer/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.aisoccer.mod.AiSoccerMod"
+		],
+		"client": [
+			"com.aisoccer.mod.client.AiSoccerModClient"
+		]
+	},
+	"mixins": [
+		"aisoccer.mixins.json",
+		{
+			"config": "aisoccer.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*"
+	}
+}
