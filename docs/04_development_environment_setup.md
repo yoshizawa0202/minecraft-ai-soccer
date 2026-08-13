@@ -66,6 +66,8 @@ java -version
 
 未導入の場合は [Eclipse Temurin 17](https://adoptium.net/) 等のOpenJDKディストリビューションを導入する。
 
+> **補足（環境構築時の実績）**：Fabric Example Mod `1.20.1` ブランチが参照する Loom バージョン（`1.17-SNAPSHOT`、2026年8月時点）は、Gradle自体の実行にJDK 21以上を要求する（Mod本体のコンパイルターゲットはJava 17のまま）。JDK 17のみでは `./gradlew build` が `Dependency requires at least JVM runtime version 21` で失敗するため、Gradle実行用にJDK 21系（例：Eclipse Temurin 21）も別途用意し、`JAVA_HOME` をJDK 21に向けて実行する（JDK 17は削除・置換せず併存させてよい）。
+
 ## 3.2 Fabric Loader（クライアント側、動作確認用）
 
 1. [Fabric Installer](https://fabricmc.net/use/installer/) を取得する
@@ -79,7 +81,7 @@ java -version
 1. `minecraft-mod/` ディレクトリをリポジトリ直下に作成する（[02_system_architecture.md](./02_system_architecture.md) 7章の推奨構成に準拠）
 2. Fabric Example Modを取得し、`minecraft-mod/` 配下に配置する（`git submodule` は使わず、必要ファイルを取り込んでリポジトリ内で管理する方針とする）
 3. `gradle.properties` のMinecraftバージョン・Fabric Loader・Fabric APIのバージョンを1.20.1系に合わせる
-4. `settings.gradle` / `build.gradle` の `mod_id` ・パッケージ名をプロジェクト用に変更する（例：`com.example.aisoccer` 等、詳細は実装時に決定）
+4. `settings.gradle` / `build.gradle` の `mod_id` ・パッケージ名をプロジェクト用に変更する（本書のセットアップでは `mod_id=aisoccer`、パッケージ `com.aisoccer.mod` を採用）
 
 ## 3.4 ビルド・起動確認
 
@@ -208,6 +210,7 @@ Minecraft上のテスト用Entityが移動
 | 症状 | 想定原因 | 対応 |
 |---|---|---|
 | `./gradlew build` が失敗する | JDKバージョン不一致 | `java -version` で17系であることを確認する |
+| `./gradlew build` が `Dependency requires at least JVM runtime version 21` で失敗する | GradleがJDK 17で実行されている（Loomのバージョンが21以上を要求） | JDK 21以上を用意し、`JAVA_HOME` をJDK 21に向けて再実行する（3.1節補足を参照） |
 | クライアントでModが読み込まれない | Fabric Loaderのバージョン不一致 | Fabric Installerで1.20.1向けを再インストールする |
 | 観戦用クライアントがサーバーに接続できない | 非正規アカウントで接続しているのに`online-mode=true`のまま | 正規アカウントで接続するか、検証目的に限り`server.properties`の`online-mode=false`への変更を検討する |
 | AIプレイヤー用Entityが試合準備コマンドで生成されない | Mod側の生成処理の実装不備・コマンド構文誤り | サーバーログのエラーを確認する（クライアント接続やアカウント設定とは無関係） |

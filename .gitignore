@@ -1,0 +1,20 @@
+# 専用サーバー（Fabricサーバー本体・ワールドデータ・ライブラリ等）
+# docs/04_development_environment_setup.md 2.3節の方針により、リポジトリでは管理しない
+server/
+
+# Python (ai/)
+ai/.venv/
+__pycache__/
+*.pyc
+.venv/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
