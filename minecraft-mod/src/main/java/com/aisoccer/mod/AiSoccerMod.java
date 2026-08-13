@@ -1,6 +1,10 @@
 package com.aisoccer.mod;
 
+import com.aisoccer.mod.poc.ExternalApiNotifier;
+import com.aisoccer.mod.poc.PocHttpServer;
+import com.aisoccer.mod.poc.TestEntityManager;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 
 import net.minecraft.resources.ResourceLocation;
 
@@ -15,6 +19,8 @@ public class AiSoccerMod implements ModInitializer {
 	// That way, it's clear which mod wrote info, warnings, and errors.
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
+	private PocHttpServer pocHttpServer;
+
 	@Override
 	public void onInitialize() {
 		// This code runs as soon as Minecraft is in a mod-load-ready state.
@@ -22,6 +28,27 @@ public class AiSoccerMod implements ModInitializer {
 		// Proceed with mild caution.
 
 		LOGGER.info("Hello Fabric world!");
+
+		// Milestone 0 PoC: Python <-> Minecraft REST communication check.
+		// See docs/03_roadmap_and_milestones.md Milestone 0 and
+		// docs/05_communication_specification.md for the design this implements.
+		TestEntityManager testEntityManager = new TestEntityManager();
+		ExternalApiNotifier externalApiNotifier = new ExternalApiNotifier();
+
+		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+			testEntityManager.spawnTestEntity(server);
+			pocHttpServer = new PocHttpServer(server, testEntityManager, externalApiNotifier);
+			pocHttpServer.start();
+			externalApiNotifier.notifyServerStarted(server.getTickCount());
+		});
+
+		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+			if (pocHttpServer != null) {
+				pocHttpServer.stop();
+				pocHttpServer = null;
+			}
+			testEntityManager.unforceChunks();
+		});
 	}
 
 	public static ResourceLocation id(String path) {

@@ -11,6 +11,7 @@
 	"license": "CC0-1.0",
 	"icon": "assets/aisoccer/icon.png",
 	"environment": "*",
+	"accessWidener": "aisoccer.accesswidener",
 	"entrypoints": {
 		"main": [
 			"com.aisoccer.mod.AiSoccerMod"

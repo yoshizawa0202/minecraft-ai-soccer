@@ -28,13 +28,28 @@
 - リクエスト・レスポンスは特記なき限り `application/json` とする
 - Minecraft内部のEntity表現を直接公開せず、本書で定義するDTOのみを境界として公開する（[02_system_architecture.md](./02_system_architecture.md) 3.4節、NFR-002）
 
-## 1.1 ベースURL（PoC/MVP共通、暫定）
+## 1.1 ベースURL（PoC/MVP共通）
 
 ```text
-http://127.0.0.1:<port>
+http://127.0.0.1:25566
 ```
 
-`<port>` の具体的な値はMilestone 0で決定する（本書では未確定として扱う）。
+ポート25566はMilestone 0の技術検証で決定した（`minecraft-mod`側は起動オプション `-Daisoccer.port=<port>` で上書き可能。デフォルト25566）。
+
+---
+
+## 1.2 Milestone 0 PoC実装範囲（重要）
+
+本章（2〜4章）はMVP以降を見据えたGameState/Action DTOのフルスペックを定義しているが、Milestone 0で実際に実装されているのはそのうち以下の**サブセットのみ**である。実装箇所は `minecraft-mod/src/main/java/com/aisoccer/mod/poc/` 配下（`PocHttpServer` / `TestEntityManager` / `ExternalApiNotifier`）。
+
+- プレイヤーはサーバー起動時に自動生成される単一のテスト用Entity（Sheep）固定。`player_id` は `"test-entity"` のみ有効（他の値は `PLAYER_NOT_FOUND`）
+- `GET /api/v1/match/state` は `tick` と `self`（`player_id` / `position` / `velocity` / `is_moving`）のみを返す。`match_state` / `score` / `teammates` / `opponents` / `ball` / `goals` は未実装（Milestone 1以降）
+- `POST /api/v1/player/action` は `MOVE_TO`（`params.target=[x,z]`）と `STOP` のみ実装。`PASS` / `SHOOT` / `KICK` は `INVALID_ACTION`（400）を返す
+- `GET /api/v1/health` （PoCで追加した簡易ヘルスチェック。`{"status":"ok","tick":<tick>}` を返す。2〜4章のDTO仕様には未反映）
+- `POST /api/v1/match/start` / `reset` / `stop` は未実装（Milestone 1でMatchManagerと合わせて実装する）
+- さらにMilestone 0では「Minecraftから外部APIへの通信」の技術検証として、`ExternalApiNotifier` がサーバー起動時・Action適用時に外部API（デフォルト `http://127.0.0.1:8765/events`、起動オプション `-Daisoccer.externalApiUrl=<url>` で上書き可）へ非同期でイベント通知（POST）を行う。これは2〜7章のDTO仕様には含まれない、Milestone 0限定の技術検証用の追加通信である
+
+動作確認手順は[04_development_environment_setup.md](./04_development_environment_setup.md) 6章を参照。
 
 ---
 
@@ -332,7 +347,6 @@ AI → Minecraft（Action応答）：
 
 # 9. 未決定事項
 
-- ベースURLのポート番号
 - WebSocketの具体的なメッセージ形式・再接続仕様（7章）
 - `possession_state` の具体的な値の仕様（2.5節）
 - `GoalInfo.line` の表現方法（フィールド定義確定後に見直す）
