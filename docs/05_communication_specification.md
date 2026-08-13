@@ -31,7 +31,7 @@
 ## 1.1 ベースURL（PoC/MVP共通、暫定）
 
 ```text
-http://127.0.0.1:<port>/api/v1
+http://127.0.0.1:<port>
 ```
 
 `<port>` の具体的な値はMilestone 0で決定する（本書では未確定として扱う）。
