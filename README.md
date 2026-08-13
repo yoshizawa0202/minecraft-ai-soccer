@@ -7,6 +7,8 @@ Minecraft Java Editionをシミュレーション環境として利用し、AI�
 - [要件定義](./docs/01_requirements.md)
 - [システム構成案](./docs/02_system_architecture.md)
 - [ロードマップ・開発サイクル](./docs/03_roadmap_and_milestones.md)
+- [開発環境構築手順](./docs/04_development_environment_setup.md)
+- [通信仕様書](./docs/05_communication_specification.md)
 
 ## 参考資料
 
