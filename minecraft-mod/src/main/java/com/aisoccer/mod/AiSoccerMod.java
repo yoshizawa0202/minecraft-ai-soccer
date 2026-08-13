@@ -1,5 +1,8 @@
 package com.aisoccer.mod;
 
+import com.aisoccer.mod.ball.BallCommands;
+import com.aisoccer.mod.ball.BallManager;
+import com.aisoccer.mod.ball.ModEntities;
 import com.aisoccer.mod.poc.ExternalApiNotifier;
 import com.aisoccer.mod.poc.PocHttpServer;
 import com.aisoccer.mod.poc.TestEntityManager;
@@ -28,6 +31,13 @@ public class AiSoccerMod implements ModInitializer {
 		// Proceed with mild caution.
 
 		LOGGER.info("Hello Fabric world!");
+
+		// Milestone 1: ball entity + physics (docs/03_roadmap_and_milestones.md Milestone 1,
+		// FR-002/Q-002/Q-007 in docs/01_requirements.md). Attribute registration must happen at
+		// mod init, before any ball is ever spawned.
+		ModEntities.registerAttributes();
+		BallManager ballManager = new BallManager();
+		BallCommands.register(ballManager);
 
 		// Milestone 0 PoC: Python <-> Minecraft REST communication check.
 		// See docs/03_roadmap_and_milestones.md Milestone 0 and
