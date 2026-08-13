@@ -209,7 +209,7 @@ Minecraft上のテスト用Entityが移動
 
 | 症状 | 想定原因 | 対応 |
 |---|---|---|
-| `./gradlew build` が失敗する | JDKバージョン不一致 | `java -version` で17系であることを確認する |
+| `./gradlew build` が失敗する | JDKバージョン不一致 | 3.1節の通り、コンパイルはJDK 17、Gradle実行はJDK 21以上が必要になり得るため、`java -version` と `JAVA_HOME` を確認する |
 | `./gradlew build` が `Dependency requires at least JVM runtime version 21` で失敗する | GradleがJDK 17で実行されている（Loomのバージョンが21以上を要求） | JDK 21以上を用意し、`JAVA_HOME` をJDK 21に向けて再実行する（3.1節補足を参照） |
 | クライアントでModが読み込まれない | Fabric Loaderのバージョン不一致 | Fabric Installerで1.20.1向けを再インストールする |
 | 観戦用クライアントがサーバーに接続できない | 非正規アカウントで接続しているのに`online-mode=true`のまま | 正規アカウントで接続するか、検証目的に限り`server.properties`の`online-mode=false`への変更を検討する |
