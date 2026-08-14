@@ -36,6 +36,21 @@ public class BallManager {
         AiSoccerMod.LOGGER.info("[aisoccer] Spawned ball at {}", pos);
     }
 
+    /**
+     * Must be called on the server thread. Repositions the existing ball with zero velocity, or
+     * spawns one if none exists yet. Used by MatchManager for kickoff/restart, where discarding and
+     * recreating the entity (as {@link #spawnBall} does) on every goal would be wasteful and would
+     * needlessly reset NBT state such as {@link BallEntity#getLastTouchedPlayerId()}.
+     */
+    public void resetBall(MinecraftServer server, Vec3 pos) {
+        if (hasBall()) {
+            ball.moveTo(pos.x, pos.y, pos.z, 0f, 0f);
+            ball.setDeltaMovement(Vec3.ZERO);
+        } else {
+            spawnBall(server, pos);
+        }
+    }
+
     public boolean hasBall() {
         return ball != null && ball.isAlive();
     }

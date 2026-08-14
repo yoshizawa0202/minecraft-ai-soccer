@@ -3,11 +3,14 @@ package com.aisoccer.mod;
 import com.aisoccer.mod.ball.BallCommands;
 import com.aisoccer.mod.ball.BallManager;
 import com.aisoccer.mod.ball.ModEntities;
+import com.aisoccer.mod.match.MatchCommands;
+import com.aisoccer.mod.match.MatchManager;
 import com.aisoccer.mod.poc.ExternalApiNotifier;
 import com.aisoccer.mod.poc.PocHttpServer;
 import com.aisoccer.mod.poc.TestEntityManager;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 
 import net.minecraft.resources.ResourceLocation;
 
@@ -38,6 +41,14 @@ public class AiSoccerMod implements ModInitializer {
 		ModEntities.registerAttributes();
 		BallManager ballManager = new BallManager();
 		BallCommands.register(ballManager);
+
+		// Milestone 1: match state machine (docs/03_roadmap_and_milestones.md Milestone 1,
+		// FR-004/docs/02_system_architecture.md 2.1). Drives the ball through kickoff/restart and
+		// checks it against debug-configured goal regions every tick; see MatchManager's class doc
+		// for why this precedes the real Field and the REST Match Control API.
+		MatchManager matchManager = new MatchManager(ballManager);
+		MatchCommands.register(matchManager);
+		ServerTickEvents.END_SERVER_TICK.register(matchManager::tick);
 
 		// Milestone 0 PoC: Python <-> Minecraft REST communication check.
 		// See docs/03_roadmap_and_milestones.md Milestone 0 and
